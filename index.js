@@ -1,7 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-const Wallet = require("./Model/walletSchema.");
 const User = require('./Model/userModel');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -70,8 +69,6 @@ app.post("/register", async (req, res) => {
      newUser
      })
 
-
-
 })
 
 //AUTHENTICATION FOR LOGIN
@@ -102,11 +99,16 @@ app.post("/login", async (req, res)=>{
   const accessToken = jwt.sign({id: user._id}, process.env.ACCESS_TOKEN, { expiresIn: "7d"})
 
 
-
    res.status(200).json({ 
     success: true,
     message: "Login Succesfull",
-    accessToken
+    accessToken,
+    user: {
+      id: user._id,
+      email: user.email,
+      fullName: `${user.firstName} ${user.lastName}`,
+      phoneNumber: user.phoneNumber,
+    }
    })
 
 })
